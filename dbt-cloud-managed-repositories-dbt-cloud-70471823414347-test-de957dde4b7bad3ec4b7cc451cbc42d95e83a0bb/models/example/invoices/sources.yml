@@ -1,0 +1,12 @@
+
+version: 2
+
+sources:
+  - name: invoices
+    database: dbt-demo-496520
+    schema: invoices
+    tables:
+      - name: invoices
+      - name: line_items
+      - name: payment_transactions
+      

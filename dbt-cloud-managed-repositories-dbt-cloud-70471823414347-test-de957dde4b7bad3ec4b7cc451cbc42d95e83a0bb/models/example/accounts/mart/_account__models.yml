@@ -1,0 +1,136 @@
+
+version: 2
+
+models:
+  - name: mrt_account__details
+    description: >
+      One row per account with signup details and geographic information.
+      Primary reference table for account attributes — join to this from
+      other mart models on account_id.
+
+    columns:
+      - name: account_key
+        description: Surrogate key for the account
+        tests:
+          - unique
+          - not_null
+
+      - name: account_id
+        description: Natural key for the account
+        tests:
+          - unique
+          - not_null
+
+      - name: sign_up_date
+        description: Date the account signed up in Mountain Time
+        tests:
+          - not_null
+
+      - name: sign_up_time_mt
+        description: Full signup timestamp in Mountain Time
+        tests:
+          - not_null
+
+      - name: sign_up_platform
+        description: Platform the account signed up on (e.g. mobile-android)
+        tests:
+          - not_null
+
+      - name: country
+        description: Country of the account
+        tests:
+          - not_null
+
+      - name: city
+        description: City of the account
+
+      - name: region
+        description: Region or province of the account
+
+  - name: mrt_account__lifecycle_current
+    description: >
+      One row per account showing their current lifecycle state and most
+      recent event time. Joined with account details for self-serve reporting.
+
+    columns:
+      - name: account_id
+        description: Natural key for the account
+        tests:
+          - unique
+          - not_null
+
+      - name: current_lifecycle_state
+        description: Most recent lifecycle state for the account
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['trial', 'subscribed', 'churned']
+
+      - name: latest_event_time_mt
+        description: Timestamp of the most recent lifecycle event in Mountain Time
+        tests:
+          - not_null
+
+      - name: sign_up_date
+        description: Date the account signed up
+
+      - name: sign_up_platform
+        description: Platform the account signed up on
+
+      - name: country
+        description: Country of the account
+
+      - name: city
+        description: City of the account
+
+      - name: region
+        description: Region or province of the account
+
+  - name: mrt_account__lifecycle_events
+    description: >
+      One row per lifecycle event per account. Self-serve table for
+      analysing lifecycle state changes over time. Includes event_date
+      and event_month for easy rollup in BI tools.
+
+    columns:
+      - name: account_id
+        description: Natural key for the account
+        tests:
+          - not_null
+
+      - name: lifecycle_state
+        description: Lifecycle state at the time of the event
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['trial', 'subscribed', 'churned']
+
+      - name: event_time_mt
+        description: Timestamp of the lifecycle event in Mountain Time
+        tests:
+          - not_null
+
+      - name: event_date
+        description: Date of the lifecycle event
+        tests:
+          - not_null
+
+      - name: event_month
+        description: Month of the lifecycle event for rollup reporting
+        tests:
+          - not_null
+
+      - name: sign_up_date
+        description: Date the account signed up
+
+      - name: sign_up_platform
+        description: Platform the account signed up on
+
+      - name: country
+        description: Country of the account
+
+      - name: city
+        description: City of the account
+
+      - name: region
+        description: Region or province of the account

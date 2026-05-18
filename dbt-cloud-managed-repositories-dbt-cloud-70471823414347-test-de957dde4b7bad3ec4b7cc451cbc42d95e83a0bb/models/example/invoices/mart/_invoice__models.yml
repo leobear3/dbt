@@ -1,0 +1,193 @@
+
+version: 2
+
+models:
+  - name: mrt_invoices__payments
+    description: >
+      One row per invoice with aggregated payment totals in both original
+      currency and USD. Includes account details and flags for payment status.
+
+    columns:
+      - name: invoice_key
+        description: Surrogate key for the invoice
+        tests:
+          - unique
+          - not_null
+
+      - name: account_id
+        description: Foreign key to the account
+        tests:
+          - not_null
+
+      - name: invoice_id
+        description: Natural key for the invoice
+        tests:
+          - unique
+          - not_null
+
+      - name: invoice_created_time_mt
+        description: Invoice creation timestamp in Mountain Time
+        tests:
+          - not_null
+
+      - name: invoice_sent_time_mt
+        description: Invoice sent timestamp in Mountain Time
+
+      - name: invoice_created_date
+        description: Invoice creation date
+        tests:
+          - not_null
+
+      - name: invoice_amount
+        description: Invoice amount in original currency
+        tests:
+          - not_null
+
+      - name: invoice_currency
+        description: Currency code of the invoice (e.g. CAD, USD)
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['CAD', 'USD', 'AUD', 'GBP']
+
+      - name: invoice_amount_usd
+        description: Invoice amount converted to USD using monthly FX rate
+        tests:
+          - not_null
+
+      - name: country
+        description: Account country from account details
+
+      - name: city
+        description: Account city from account details
+
+      - name: region
+        description: Account region from account details
+
+      - name: sign_up_date
+        description: Account signup date
+
+      - name: sign_up_platform
+        description: Platform the account signed up on
+
+      - name: total_payment_amount
+        description: Sum of all payments in original currency
+
+      - name: total_payment_amount_usd
+        description: Sum of all payments converted to USD
+        tests:
+          - not_null
+
+      - name: payment_count
+        description: Number of payments made against this invoice
+        tests:
+          - not_null
+
+      - name: first_payment_date
+        description: Date of the first payment received
+
+      - name: last_payment_date
+        description: Date of the most recent payment received
+
+      - name: outstanding_balance_usd
+        description: Difference between invoice amount USD and total payments USD
+        tests:
+          - not_null
+
+      - name: is_fully_paid
+        description: True if outstanding balance is zero
+        tests:
+          - not_null
+
+  - name: mrt_invoices__line_items
+    description: >
+      One row per invoice line item with invoice-level details and amounts
+      converted to USD. Use for reporting billed amounts by service type.
+
+    columns:
+      - name: invoice_key
+        description: Surrogate key for the invoice
+        tests:
+          - not_null
+
+      - name: invoice_id
+        description: Natural key for the invoice
+        tests:
+          - not_null
+
+      - name: account_id
+        description: Foreign key to the account
+        tests:
+          - not_null
+
+      - name: invoice_created_time_mt
+        description: Invoice creation timestamp in Mountain Time
+        tests:
+          - not_null
+
+      - name: invoice_sent_time_mt
+        description: Invoice sent timestamp in Mountain Time
+
+      - name: invoice_created_date
+        description: Invoice creation date
+        tests:
+          - not_null
+
+      - name: invoice_amount
+        description: Total invoice amount in original currency
+        tests:
+          - not_null
+
+      - name: currency
+        description: Currency code of the invoice (e.g. CAD, USD)
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['CAD', 'USD', 'AUD', 'GBP']
+
+      - name: invoice_amount_usd
+        description: Total invoice amount converted to USD
+        tests:
+          - not_null
+
+      - name: country
+        description: Account country from account details
+
+      - name: city
+        description: Account city from account details
+
+      - name: region
+        description: Account region from account details
+
+      - name: sign_up_date
+        description: Account signup date
+
+      - name: sign_up_platform
+        description: Platform the account signed up on
+
+      - name: invoice_item_key
+        description: Surrogate key for the line item
+        tests:
+          - unique
+          - not_null
+
+      - name: invoice_item_id
+        description: Natural key for the line item
+        tests:
+          - unique
+          - not_null
+
+      - name: service_type
+        description: Type of service billed on this line item
+        tests:
+          - not_null
+
+      - name: line_item_amount
+        description: Line item amount in original currency
+        tests:
+          - not_null
+
+      - name: line_item_amount_usd
+        description: Line item amount converted to USD using invoice FX rate
+        tests:
+          - not_null

@@ -1,0 +1,12 @@
+
+version: 2
+
+sources:
+  - name: accounts
+    database: dbt-demo-496520
+    schema: accounts
+    tables:
+      - name: accounts
+      - name: accounts_geo
+      - name: lifecycle_events
+      
